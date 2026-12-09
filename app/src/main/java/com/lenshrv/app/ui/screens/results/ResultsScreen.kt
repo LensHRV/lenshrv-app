@@ -20,6 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -100,7 +101,7 @@ fun ResultsScreen(
             SuccessContent(
                 state = state,
                 onDeleteResult = { viewModel.deleteResult() },
-                onUpdateTag = viewModel::updateTag,
+                onSaveNote = viewModel::saveNote,
                 onNavigateBack = onNavigateBack,
             )
         }
@@ -116,13 +117,14 @@ private fun SuccessContent(
     state: ResultsUiState.Success,
     onNavigateBack: () -> Unit,
     onDeleteResult: () -> Unit,
-    onUpdateTag: (String) -> Unit,
+    onSaveNote: suspend (String) -> Boolean,
 ) {
     var showCoherenceInfo by remember { mutableStateOf(false) }
     var showFrequencyInfo by remember { mutableStateOf(false) }
     var showQualityInfo by remember { mutableStateOf(false) }
     var showTimeDomainInfo by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
+    var showTagSheet by remember { mutableStateOf(false) }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -165,8 +167,8 @@ private fun SuccessContent(
                     letterSpacing = 2.sp,
                 )
                 Icon(
-                    imageVector = Icons.Default.Delete,
-                    contentDescription = "Delete",
+                    imageVector = Icons.Default.Edit,
+                    contentDescription = "Note",
                     tint = MaterialTheme.colorScheme.onSurface,
                     modifier = Modifier
                         .align(Alignment.CenterEnd)
@@ -175,7 +177,7 @@ private fun SuccessContent(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
                         ) {
-                            showDeleteConfirm = true
+                            showTagSheet = true
                         },
                 )
             }
@@ -193,11 +195,30 @@ private fun SuccessContent(
                 }
                 ResultsMetricsList(
                     metrics = state.metrics,
-                    onTagSave = onUpdateTag,
                     onCoherenceInfoClick = { showCoherenceInfo = true },
                     onFrequencyInfoClick = { showFrequencyInfo = true },
                     onSignalInfoClick = { showQualityInfo = true },
                     onTimeDomainInfoClick = { showTimeDomainInfo = true },
+                )
+                if (state.metrics.note.isNotBlank()) {
+                    NoteCard(
+                        note = state.metrics.note,
+                        onClick = { showTagSheet = true },
+                    )
+                }
+                Icon(
+                    imageVector = Icons.Default.Delete,
+                    contentDescription = "Delete",
+                    tint = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .size(26.dp)
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                        ) {
+                            showDeleteConfirm = true
+                        },
                 )
             }
         }
@@ -214,6 +235,13 @@ private fun SuccessContent(
     }
     if (showTimeDomainInfo) {
         TimeDomainInfoSheet(onDismiss = { showTimeDomainInfo = false })
+    }
+    if (showTagSheet) {
+        NoteSheet(
+            value = state.metrics.note,
+            onSave = onSaveNote,
+            onDismiss = { showTagSheet = false },
+        )
     }
     if (showDeleteConfirm) {
         AlertDialog(

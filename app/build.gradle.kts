@@ -20,9 +20,10 @@ android {
     defaultConfig {
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.1.0"
         resValue("string", "app_name_variant", "Lens HRV")
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -114,6 +115,9 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
     ksp(libs.androidx.hilt.compiler)
     testImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.room.testing)
+    androidTestImplementation(libs.androidx.test.ext.junit)
+    androidTestImplementation(libs.androidx.test.runner)
     "samsungImplementation"(platform(libs.supabase.bom))
     "samsungImplementation"(libs.supabase.postgrest)
     "samsungImplementation"(libs.ktor.client.android)

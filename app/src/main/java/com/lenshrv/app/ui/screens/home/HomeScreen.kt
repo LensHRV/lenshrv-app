@@ -45,6 +45,7 @@ fun HomeScreen(
 ) {
     val isPrepEnabled by viewModel.isPrepEnabled.collectAsStateWithLifecycle()
     val metrics by viewModel.metrics.collectAsStateWithLifecycle()
+    val showNoteOnboarding by viewModel.showNoteOnboarding.collectAsStateWithLifecycle()
     var showInfoDialog by remember { mutableStateOf(false) }
 
     Scaffold(
@@ -117,6 +118,13 @@ fun HomeScreen(
                 modifier = Modifier.weight(1f),
             )
         }
+    }
+
+    if (showNoteOnboarding == true) {
+        NoteOnboardingSheet(
+            onDismiss = viewModel::dismissNoteOnboarding,
+            onFinished = viewModel::confirmNoteOnboarding,
+        )
     }
 
     if (showInfoDialog) {

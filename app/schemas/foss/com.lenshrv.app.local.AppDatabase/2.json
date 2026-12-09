@@ -2,11 +2,11 @@
   "formatVersion": 1,
   "database": {
     "version": 2,
-    "identityHash": "9278dd820684fc5f66e3cc6f0f421226",
+    "identityHash": "151595ef29c5827521119023ae2620cb",
     "entities": [
       {
         "tableName": "hrv_metrics",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `durationSeconds` INTEGER NOT NULL, `bpm` INTEGER NOT NULL, `rmssd` REAL NOT NULL, `sdnn` REAL NOT NULL, `stressIndex` REAL NOT NULL, `respirationRate` REAL NOT NULL, `lf` REAL NOT NULL, `hf` REAL NOT NULL, `lfHfRatio` REAL NOT NULL, `artifactPercent` REAL NOT NULL, `coveragePercent` REAL NOT NULL, `coherenceScore` REAL NOT NULL, `coherencePeakHz` REAL NOT NULL, `algorithmVersion` INTEGER NOT NULL, `cameraMetadata` TEXT NOT NULL, `tag` TEXT NOT NULL DEFAULT '', PRIMARY KEY(`id`))",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` TEXT NOT NULL, `timestamp` INTEGER NOT NULL, `durationSeconds` INTEGER NOT NULL, `bpm` INTEGER NOT NULL, `rmssd` REAL NOT NULL, `sdnn` REAL NOT NULL, `stressIndex` REAL NOT NULL, `respirationRate` REAL NOT NULL, `lf` REAL NOT NULL, `hf` REAL NOT NULL, `lfHfRatio` REAL NOT NULL, `artifactPercent` REAL NOT NULL, `coveragePercent` REAL NOT NULL, `coherenceScore` REAL NOT NULL, `coherencePeakHz` REAL NOT NULL, `algorithmVersion` INTEGER NOT NULL, `cameraMetadata` TEXT NOT NULL, `note` TEXT NOT NULL DEFAULT '', PRIMARY KEY(`id`))",
         "fields": [
           {
             "fieldPath": "id",
@@ -111,8 +111,8 @@
             "notNull": true
           },
           {
-            "fieldPath": "tag",
-            "columnName": "tag",
+            "fieldPath": "note",
+            "columnName": "note",
             "affinity": "TEXT",
             "notNull": true,
             "defaultValue": "''"
@@ -188,7 +188,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9278dd820684fc5f66e3cc6f0f421226')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '151595ef29c5827521119023ae2620cb')"
     ]
   }
 }

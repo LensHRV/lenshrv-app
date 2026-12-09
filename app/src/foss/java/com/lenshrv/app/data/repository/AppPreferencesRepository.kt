@@ -23,6 +23,9 @@ class AppPreferencesRepository @Inject constructor(
     companion object {
         private val TERMS_ACCEPTED_KEY = booleanPreferencesKey("terms_accepted")
         private val PREP_ENABLED_KEY = booleanPreferencesKey("measurement_prep_enabled")
+
+        // Onboarding flag for the update that introduced Notes
+        private val NOTE_ONBOARDING_KEY = booleanPreferencesKey("note_onboarding_seen")
     }
 
     suspend fun hasAcceptedTerms(): Boolean {
@@ -45,6 +48,19 @@ class AppPreferencesRepository @Inject constructor(
 
     suspend fun saveMeasurementPrepEnabled(enabled: Boolean) {
         context.dataStore.edit { it[PREP_ENABLED_KEY] = enabled }
+    }
+
+    // Checks once if the user has seen the Notes update onboarding
+    suspend fun hasSeenNoteOnboarding(): Boolean {
+        return context.dataStore.data.map { preferences ->
+            preferences[NOTE_ONBOARDING_KEY] ?: false
+        }.first()
+    }
+
+    suspend fun saveNoteOnboardingSeen() {
+        context.dataStore.edit { preferences ->
+            preferences[NOTE_ONBOARDING_KEY] = true
+        }
     }
 
 }

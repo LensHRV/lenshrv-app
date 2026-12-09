@@ -9,10 +9,13 @@ import com.lenshrv.app.domain.repository.HrvMetricsRepository
 import com.lenshrv.app.util.calculateMedian
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.util.Calendar
 import java.util.Locale
 import javax.inject.Inject
@@ -25,12 +28,32 @@ data class HomeMetricPage(
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    appPreferencesRepository: AppPreferencesRepository,
+    private val appPreferencesRepository: AppPreferencesRepository,
     metricsRepository: HrvMetricsRepository,
 ) : ViewModel() {
 
     val isPrepEnabled = appPreferencesRepository.measurementPrepEnabled
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), true)
+
+    private val _showNoteOnboarding = MutableStateFlow<Boolean?>(null)
+    val showNoteOnboarding: StateFlow<Boolean?> = _showNoteOnboarding.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            _showNoteOnboarding.value = !appPreferencesRepository.hasSeenNoteOnboarding()
+        }
+    }
+
+    fun dismissNoteOnboarding() {
+        _showNoteOnboarding.value = false
+    }
+
+    fun confirmNoteOnboarding() {
+        _showNoteOnboarding.value = false
+        viewModelScope.launch {
+            appPreferencesRepository.saveNoteOnboardingSeen()
+        }
+    }
 
     @OptIn(ExperimentalCoroutinesApi::class)
     val metrics: StateFlow<List<HomeMetricPage>> = metricsRepository

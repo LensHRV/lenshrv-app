@@ -25,5 +25,5 @@ data class HrvMetricsEntity(
     val algorithmVersion: Int = 1,
     val cameraMetadata: String,
     @ColumnInfo(defaultValue = "''")
-    val tag: String = "",
+    val note: String = "",
 )

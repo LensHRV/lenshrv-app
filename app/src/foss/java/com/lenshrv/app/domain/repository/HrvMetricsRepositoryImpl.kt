@@ -82,7 +82,7 @@ class HrvMetricsRepositoryImpl @Inject constructor(
             respirationRate = this.respirationRate,
             coherencePeakHz = this.coherencePeakHz,
             cameraMetadata = this.cameraMetadata,
-            tag = this.tag,
+            note = this.note,
         )
     }
 
@@ -105,7 +105,7 @@ class HrvMetricsRepositoryImpl @Inject constructor(
             respirationRate = this.respirationRate,
             coherencePeakHz = this.coherencePeakHz,
             cameraMetadata = this.cameraMetadata,
-            tag = this.tag,
+            note = this.note,
         )
     }
 }

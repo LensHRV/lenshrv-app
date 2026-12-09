@@ -9,7 +9,7 @@ import java.util.zip.ZipOutputStream
 object DataExporter {
     fun hrvMetricsToCsv(metrics: List<HrvMetricsEntity>): String {
         val sb = StringBuilder()
-        sb.append("id,timestamp,durationSeconds,bpm,rmssd,sdnn,stressIndex,respirationRate,lf,hf,lfHfRatio,artifactPercent,coveragePercent,coherenceScore,coherencePeakHz,algorithmVersion,cameraMetadata,tag\n")
+        sb.append("id,timestamp,durationSeconds,bpm,rmssd,sdnn,stressIndex,respirationRate,lf,hf,lfHfRatio,artifactPercent,coveragePercent,coherenceScore,coherencePeakHz,algorithmVersion,cameraMetadata,note\n")
         for (m in metrics) {
             sb.append("${m.id},")
                 .append("${m.timestamp},")
@@ -28,7 +28,7 @@ object DataExporter {
                 .append("${m.coherencePeakHz},")
                 .append("${m.algorithmVersion},")
                 .append("${m.cameraMetadata.toCsvCell()},")
-                .append("${m.tag.toCsvCell()}\n")
+                .append("${m.note.toCsvCell()}\n")
         }
         return sb.toString()
     }

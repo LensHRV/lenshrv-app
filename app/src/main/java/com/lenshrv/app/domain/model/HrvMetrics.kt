@@ -23,7 +23,7 @@ data class HrvMetrics(
     val coherencePeakHz: Double,
     val algorithmVersion: Int = 1,
     val cameraMetadata: String,
-    val tag: String = "",
+    val note: String = "",
 ) {
     val totalPower: Double get() = lf + hf
 }

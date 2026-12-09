@@ -138,8 +138,8 @@ fun AppNavigation(
             composable<MeasurementRoute> {
                 MeasurementScreen(
                     onNavigateBack = { navController.popBackStack() },
-                    onNavigateToResults = { resultId, tag ->
-                        navController.navigate(ResultsRoute(resultId, tag)) {
+                    onNavigateToResults = { resultId ->
+                        navController.navigate(ResultsRoute(resultId)) {
                             popUpTo(MeasurementRoute) { inclusive = true }
                         }
                     },

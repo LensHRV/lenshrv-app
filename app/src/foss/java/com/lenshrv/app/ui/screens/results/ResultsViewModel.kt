@@ -43,7 +43,6 @@ class ResultsViewModel @Inject constructor(
     private val getBaselineUseCase: GetBaselineUseCase,
 ) : ViewModel() {
     private val resultId: String = checkNotNull(savedStateHandle["resultId"])
-    private val tag: String = savedStateHandle.get<String>("tag").orEmpty()
     private val _uiState = MutableStateFlow<ResultsUiState>(ResultsUiState.Loading)
     val uiState = _uiState.asStateFlow()
 
@@ -61,7 +60,6 @@ class ResultsViewModel @Inject constructor(
                             timestamp = System.currentTimeMillis(),
                             durationSeconds = 120,
                             cameraMetadata = measurementCache.cameraMetadata,
-                            tag = tag,
                         )
                         if (computed != null) {
                             saveMeasurementUseCase(computed, rawData)
@@ -100,16 +98,13 @@ class ResultsViewModel @Inject constructor(
         }
     }
 
-    fun updateTag(tag: String) {
+    suspend fun saveNote(tag: String): Boolean {
         val normalized = normalizeMeasurementTag(tag)
-        val current = _uiState.value as? ResultsUiState.Success ?: return
-        _uiState.value = current.copy(metrics = current.metrics.copy(tag = normalized))
-        viewModelScope.launch {
-            try {
-                repository.updateTag(resultId, normalized)
-            } catch (e: Exception) {
-                _uiState.value = current
+        val current = _uiState.value as? ResultsUiState.Success ?: return false
+        return runCatching { repository.updateTag(resultId, normalized) }
+            .onSuccess {
+                _uiState.value = current.copy(metrics = current.metrics.copy(note = normalized))
             }
-        }
+            .isSuccess
     }
 }

@@ -6,7 +6,7 @@ import org.junit.Test
 
 class DataExporterTest {
     @Test
-    fun `metrics export includes and escapes measurement tag`() {
+    fun `metrics export includes and escapes note`() {
         val metrics = HrvMetricsEntity(
             id = "session-1",
             timestamp = 1L,
@@ -24,12 +24,12 @@ class DataExporterTest {
             coherenceScore = 9.0,
             coherencePeakHz = 0.1,
             cameraMetadata = "camera",
-            tag = "After \"run\", calm",
+            note = "After \"run\", calm",
         )
 
         val csv = DataExporter.hrvMetricsToCsv(listOf(metrics))
 
-        assertTrue(csv.lineSequence().first().split(',').contains("tag"))
+        assertTrue(csv.lineSequence().first().split(',').contains("note"))
         assertTrue(csv.contains("\"After \"\"run\"\", calm\""))
     }
 }
