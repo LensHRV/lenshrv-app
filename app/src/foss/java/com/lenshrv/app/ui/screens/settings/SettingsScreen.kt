@@ -87,7 +87,7 @@ fun SettingsScreen(
 
     LaunchedEffect(isExported) {
         if (isExported) {
-            delay(2000.milliseconds)
+            delay(5000.milliseconds)
             isExported = false
         }
     }

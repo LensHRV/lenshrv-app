@@ -4,7 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -23,10 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
@@ -55,91 +52,52 @@ fun NoteOnboardingSheet(
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             Text(
-                text = "✨ New: Notes & Tags",
+                text = "✨ New: Tags",
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
             Text(
-                text = "Every measurement can now have a free-form note. Add one or more @tags inside the note to mark conditions.",
+                text = "Add context to every measurement.",
                 color = MaterialTheme.colorScheme.onSurface,
                 style = MaterialTheme.typography.bodyLarge,
-                lineHeight = 24.sp,
             )
 
-            NoteExample(
-                label = "NOTE 1",
-                text = "Before eating @premeal",
-            )
-            NoteExample(
-                label = "NOTE 2",
-                text = "After eating, 30 minutes later, heavy meal @postmeal @sleepy",
-            )
-
-            Text(
-                text = "The plain text is just for your own reference and gets ignored — the @ tag is what marks each condition.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
-                lineHeight = 20.sp,
-            )
-
-            SectionLabel("WHAT IS IT FOR?")
-            Text(
-                text = buildAnnotatedString {
-                    append("It lets you structure records compatible with ")
-                    withStyle(
-                        SpanStyle(
-                            color = MaterialTheme.colorScheme.primary,
-                            fontWeight = FontWeight.Medium,
-                        ),
-                    ) {
-                        append("statistical tests")
-                    }
-                    append(" — the standard language that science uses to test hypotheses.")
-                },
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                style = MaterialTheme.typography.bodyMedium,
-                lineHeight = 20.sp,
-            )
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                    text = "Ready-made analysis tools at lenshrv.com/lab ↗",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.bodyMedium,
-                    fontWeight = FontWeight.Medium,
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(6.dp))
-                        .clickable {
-                            runCatching { uriHandler.openUri("https://lenshrv.com/lab") }
-                        }
-                        .padding(vertical = 2.dp),
-                )
-                Text(
-                    text = "Runs offline in your browser.",
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    style = MaterialTheme.typography.bodySmall,
-                    lineHeight = 18.sp,
-                )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("daylight eating", "Reading", "workout").forEach { TagChip(it) }
             }
 
-            SectionLabel("OPTIONAL FEATURE")
             Text(
-                text = "No in-app processing or badges. Built strictly for experimentation and post-analysis outside the app.",
+                text = "Tap the ✎ icon on any measurement to add tags or a note.",
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.bodyMedium,
                 lineHeight = 20.sp,
             )
-
-            Spacer(modifier = Modifier.height(8.dp))
+            SectionLabel("DATA ANALYSIS · WEB ONLY")
             Text(
-                text = "Don't worry about remembering all this — you'll only see this once. You can always learn more at lenshrv.com/lab.",
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.85f),
-                style = MaterialTheme.typography.bodySmall,
-                lineHeight = 18.sp,
+                text = "Tagging allows you to structure your data for flexible analysis.",                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                lineHeight = 20.sp,
             )
-
-
+            Text(
+                text = "Export your .zip in Settings. Runs offline in your browser.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodyMedium,
+                lineHeight = 20.sp,
+            )
+            Text(
+                text = "lenshrv.com/lab ↗",
+                color = MaterialTheme.colorScheme.primary,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .clip(RoundedCornerShape(6.dp))
+                    .clickable {
+                        runCatching { uriHandler.openUri("https://lenshrv.com/lab") }
+                    }
+                    .padding(vertical = 8.dp),
+            )
             Button(
                 onClick = {
                     scope.launch { sheetState.hide() }.invokeOnCompletion { onFinished() }
@@ -159,38 +117,19 @@ fun NoteOnboardingSheet(
         }
     }
 }
-
 @Composable
-private fun NoteExample(
-    label: String,
-    text: String,
-) {
+private fun TagChip(text: String) {
     val accent = MaterialTheme.colorScheme.primary
 
-    Column(
+    Text(
+        text = text,
+        color = accent,
+        style = MaterialTheme.typography.labelLarge,
         modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(accent.copy(alpha = 0.08f))
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Text(
-            text = label,
-            color = accent.copy(alpha = 0.85f),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 1.4.sp,
-        )
-        Text(
-            text = text,
-            color = MaterialTheme.colorScheme.onSurface,
-            style = MaterialTheme.typography.bodyMedium,
-            lineHeight = 20.sp,
-        )
-    }
+            .background(accent.copy(alpha = 0.10f), RoundedCornerShape(50))
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+    )
 }
-
 @Composable
 private fun SectionLabel(text: String) {
     Text(

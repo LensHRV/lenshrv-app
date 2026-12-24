@@ -96,7 +96,7 @@ class HomeViewModel @Inject constructor(
         return listOf(
             HomeMetricPage("HEART RATE", asInt(bpm)),
             HomeMetricPage("RMSSD", asInt(rmssd)),
-            HomeMetricPage("STRESS", asInt(stressIndex)),
+            HomeMetricPage("SI", asInt(stressIndex)),
             HomeMetricPage("SDNN", asInt(sdnn)),
             HomeMetricPage("TOTAL POWER", "${asInt(totalPower)} ms²"),
             HomeMetricPage("LF", "${asInt(lf)} ms²"),
@@ -112,7 +112,7 @@ class HomeViewModel @Inject constructor(
         fun zeroPages(): List<HomeMetricPage> = listOf(
             HomeMetricPage("HEART RATE", "0"),
             HomeMetricPage("RMSSD", "0"),
-            HomeMetricPage("STRESS", "0"),
+            HomeMetricPage("SI", "0"),
             HomeMetricPage("SDNN", "0"),
             HomeMetricPage("TOTAL POWER", "0 ms²"),
             HomeMetricPage("LF", "0 ms²"),

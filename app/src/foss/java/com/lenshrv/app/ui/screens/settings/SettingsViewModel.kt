@@ -45,8 +45,9 @@ class SettingsViewModel @Inject constructor(
             try {
                 val metrics = hrvMetricsRepository.getAllMetrics()
                 val channels = hrvMetricsRepository.getAllChannelValues()
+                val sessionTags = hrvMetricsRepository.getAllSessionTags()
                 context.contentResolver.openOutputStream(uri)?.use { stream ->
-                    DataExporter.exportToZipStream(metrics, channels, stream)
+                    DataExporter.exportToZipStream(metrics, channels, sessionTags, stream)
                     withContext(Dispatchers.Main) { onSuccess() }
                 }
             } catch (e: Exception) {

@@ -7,8 +7,11 @@ import com.lenshrv.app.domain.model.HrvMetricsSummary
 import com.lenshrv.app.local.AppDatabase
 import com.lenshrv.app.local.dao.ChannelValuesDao
 import com.lenshrv.app.local.dao.HrvMetricsDao
+import com.lenshrv.app.local.dao.SessionTagExport
+import com.lenshrv.app.local.dao.TagDao
 import com.lenshrv.app.local.entities.ChannelValuesEntity
 import com.lenshrv.app.local.entities.HrvMetricsEntity
+import com.lenshrv.app.local.entities.TagEntity
 import kotlinx.coroutines.flow.Flow
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -18,6 +21,7 @@ class HrvMetricsRepositoryImpl @Inject constructor(
     private val db: AppDatabase,
     private val hrvMetricsDao: HrvMetricsDao,
     private val channelValuesDao: ChannelValuesDao,
+    private val tagDao: TagDao,
 ) : HrvMetricsRepository {
 
     override suspend fun getAllMetrics(): List<HrvMetricsEntity> {
@@ -26,6 +30,10 @@ class HrvMetricsRepositoryImpl @Inject constructor(
 
     override suspend fun getAllChannelValues(): List<ChannelValuesEntity> {
         return channelValuesDao.getAllChannelValues()
+    }
+
+    override suspend fun getAllSessionTags(): List<SessionTagExport> {
+        return tagDao.getAllSessionTags()
     }
 
     override suspend fun save(metrics: HrvMetrics, rawData: List<RawSample>) {
@@ -61,6 +69,50 @@ class HrvMetricsRepositoryImpl @Inject constructor(
     override suspend fun getMetricsInRange(start: Long, end: Long): List<HrvMetrics> {
         val entities = hrvMetricsDao.getMedianInSevenDays(start, end)
         return entities.map { it.toDomain() }
+    }
+
+    override fun getVisibleTags(): Flow<List<TagEntity>> {
+        return tagDao.getVisibleTags()
+    }
+
+    override fun getAllTags(): Flow<List<TagEntity>> {
+        return tagDao.getAllTags()
+    }
+
+    override fun getTagsForSession(sessionId: String): Flow<List<TagEntity>> {
+        return tagDao.getTagsForSession(sessionId)
+    }
+
+    override suspend fun createAndAttachTag(sessionId: String, name: String, timestamp: Long): Boolean {
+        return tagDao.createAndAttachTag(sessionId, name, timestamp)
+    }
+
+    override suspend fun attachTagToSession(sessionId: String, tagId: Long) {
+        tagDao.attachTagToSession(sessionId, tagId)
+    }
+
+    override suspend fun detachTagFromSession(sessionId: String, tagId: Long) {
+        tagDao.detachTagFromSession(sessionId, tagId)
+    }
+
+    override suspend fun moveTagToTop(tagId: Long, timestamp: Long) {
+        tagDao.moveTagToTop(tagId, timestamp)
+    }
+
+    override suspend fun hideTag(tagId: Long) {
+        tagDao.hideTag(tagId)
+    }
+
+    override suspend fun showTag(tagId: Long) {
+        tagDao.showTag(tagId)
+    }
+
+    override suspend fun renameTag(tagId: Long, newName: String): Boolean {
+        return tagDao.renameTag(tagId, newName)
+    }
+
+    override suspend fun deleteTagPermanently(tagId: Long) {
+        tagDao.deleteTagPermanently(tagId)
     }
 
     private fun HrvMetrics.toEntity(): HrvMetricsEntity {

@@ -1,0 +1,5 @@
+- Notes & Tags: add short notes and reusable tags to sessions (create, rename, hide, or delete).
+- Results: edit notes and tags with the pencil icon; tagged sessions show a context card.
+- Export: backup ZIP now includes notes and session_tags.csv for lenshrv.com/lab.
+- Clarity: added a simple guide for each indicator shown in the app.
+- Seamless update: existing sessions stay intact locally; adds a one-time intro on Home.
