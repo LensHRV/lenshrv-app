@@ -5,6 +5,7 @@ import androidx.room.Room
 import com.lenshrv.app.local.AppDatabase
 import com.lenshrv.app.local.dao.ChannelValuesDao
 import com.lenshrv.app.local.dao.HrvMetricsDao
+import com.lenshrv.app.local.dao.TagDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -38,5 +39,11 @@ object DatabaseModule {
     @Singleton
     fun provideChannelValuesDao(appDatabase: AppDatabase): ChannelValuesDao {
         return appDatabase.channelValuesDao()
+    }
+
+    @Provides
+    @Singleton
+    fun provideTagDao(appDatabase: AppDatabase): TagDao {
+        return appDatabase.tagDao()
     }
 }

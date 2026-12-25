@@ -65,7 +65,7 @@ fun ResultsMetricsList(
                 MetricLine("Heart rate", "${metrics.bpm}", "bpm"),
                 MetricLine("RMSSD", "${metrics.rmssd.roundToInt()}", "ms"),
                 MetricLine("SDNN", "${metrics.sdnn.roundToInt()}", "ms"),
-                MetricLine("Stress", "${metrics.stressIndex.roundToInt()}", "pts"),
+                MetricLine("SI", "${metrics.stressIndex.roundToInt()}", "pts"),
             ),
         ),
         MetricGroupData(

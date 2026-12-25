@@ -26,7 +26,7 @@ object ResultsHeroMapper {
             base = baseline.rmssd,
         )
         val itemStress = pctItem(
-            label = "STRESS INDEX",
+            label = "SI",
             actual = metrics.stressIndex,
             base = baseline.stressIndex,
         )
